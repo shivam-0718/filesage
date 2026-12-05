@@ -126,6 +126,13 @@
 			<groupId>dev.langchain4j</groupId>
 			<artifactId>langchain4j-document-parser-apache-poi</artifactId>
 		</dependency>
+
+		<!-- Compile-time only: generates metadata for filesage.* properties (IDE autocomplete, typo detection) -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-configuration-processor</artifactId>
+			<optional>true</optional>
+		</dependency>
 	</dependencies>
 
 	<dependencyManagement>
