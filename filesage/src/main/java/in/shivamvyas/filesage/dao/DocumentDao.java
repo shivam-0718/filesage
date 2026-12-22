@@ -81,6 +81,20 @@ public class DocumentDao {
                 .list();
     }
 
+    public void updateStatus(UUID id, DocumentStatus status, int chunkCount, String errorMessage) {
+         jdbcClient.sql("""
+                      UPDATE documents
+                      SET status = ?, chunk_count = ?, error_message = ?, updated_at = now()
+                      WHERE id = ?""")
+                .param(status.name()).param(chunkCount).param(errorMessage).param(id)
+                .update();
+    }
+
+    public boolean deleteById(UUID id) {
+        return jdbcClient.sql("DELETE FROM documents WHERE id = ?")
+                .param(id).update() > 0;
+    }
+
     /**
      * Converts the current result-set row into a {@link DocumentRow}.
      *
